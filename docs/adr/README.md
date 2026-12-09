@@ -17,5 +17,6 @@ Every record here is a proposal to the client: nothing is accepted until the cli
 | [0007](0007-input-formats.md) | Input formats: canonical JSON and a web form now; UBL and PDF later | Proposed |
 | [0008](0008-clerk-facing-messages.md) | Clerk-facing messages: stable codes, Dutch default, English option | Proposed |
 | [0009](0009-withdrawn-standards-from-iso-open-data.md) | Flag withdrawn ISO standards with a lookup in ISO Open Data | Proposed |
+| [0010](0010-recommended-fixes-and-review-deadline.md) | Recommended fixes with a review window; after it, only typo findings pass, unchanged | Proposed |
 
 New ADR: copy [`0000-template.md`](0000-template.md).

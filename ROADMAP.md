@@ -44,6 +44,7 @@ Each item links to the decision behind it where there is one.
 - ⬜ Grow the labelled typo set (now 16 words) from real clerk decisions; re-tune or drop guard 3 on that evidence.
 - ⬜ Compare models on the same eval (e.g. `qwen3:8b`, Mistral Small on Scaleway) before choosing the production model.
 - ⬜ Clerk feedback loop: "not an error" goes into a reviewed glossary ([ADR-0005](docs/adr/0005-storage-audit-and-customer-rules.md)).
+- ⬜ Recommended fixes the billing system can apply, accepted or rejected by a clerk within a review window (default 7 days). When the window expires, typo findings pass with the text unchanged; amount, VAT, PO and other findings go to a named owner. Later, automatic approval based on a confidence measured against real outcomes and on the cost of a wrong fix, once a finding type has enough outcome data (clerk decisions, plus credit notes and corrections from the ERP). Proposed, the client decides the scope ([ADR-0010](docs/adr/0010-recommended-fixes-and-review-deadline.md)). Today every message already states the fix as text.
 - ⬜ A self-hosted LanguageTool server (also grammar) next to, or instead of, the dictionary.
 - ⬜ Presidio with NL/DE models for PII masking.
 - ⬜ German VAT rules (19/7 %) and the German reverse-charge wording ("Steuerschuldnerschaft des Leistungsempfängers").
