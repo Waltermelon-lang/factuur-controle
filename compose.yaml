@@ -1,0 +1,24 @@
+# `docker compose up --build`, then http://localhost:3000 (form) and http://localhost:8000/docs (API).
+services:
+  api:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"  # this machine only, not the Wi-Fi network
+    environment:
+      # Optional AI step (README). Ollama runs on your machine, not in Docker: inside
+      # Docker on a Mac it has no GPU and is very slow.
+      LLM_ENABLED: ${LLM_ENABLED:-false}
+      LLM_BASE_URL: ${LLM_BASE_URL:-http://host.docker.internal:11434/v1}
+      LLM_MODEL: ${LLM_MODEL:-qwen3:4b}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_REASONING_EFFORT: ${LLM_REASONING_EFFORT-none}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"  # needed on Linux; Docker Desktop has it built in
+
+  web:
+    build: ./web
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      api:
+        condition: service_healthy

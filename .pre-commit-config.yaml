@@ -1,0 +1,33 @@
+# The same checks as CI (.github/workflows/ci.yml), run before each commit.
+# One-time setup in a clone:   uvx pre-commit install
+# Run by hand on every file:   uvx pre-commit run --all-files
+# Uses the project's own tools through uv and npm, so no versions are pinned twice.
+# The web hook needs `npm ci` in web/ once.
+repos:
+  - repo: local
+    hooks:
+      - id: ruff-format
+        name: ruff format --check
+        entry: uv run ruff format --check
+        language: system
+        types: [python]
+
+      - id: ruff-check
+        name: ruff check
+        entry: uv run ruff check
+        language: system
+        types: [python]
+
+      - id: pyright
+        name: pyright
+        entry: uv run pyright
+        language: system
+        pass_filenames: false
+        types: [python]
+
+      - id: web-lint
+        name: web lint (eslint)
+        entry: npm --prefix web run lint
+        language: system
+        pass_filenames: false
+        files: ^web/

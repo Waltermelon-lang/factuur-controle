@@ -1,0 +1,51 @@
+# Language-model evaluation: only when the model's inputs can change, and never per PR.
+# Runs against Ollama on the runner, so there is no API key and no token bill (ADR-0006).
+name: llm-eval
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/invoice_check/llm.py"
+      - "src/invoice_check/spelling/**"
+      - "src/invoice_check/data/glossary/**"
+      - "tests/llm_eval/**"
+      - ".github/workflows/llm-eval.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: llm-eval
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  LLM_ENABLED: "true"
+  LLM_PROVIDER: ollama
+  LLM_BASE_URL: http://localhost:11434/v1
+  LLM_MODEL: qwen3:4b
+  LLM_TIMEOUT_SECONDS: "240"
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - name: Cache Ollama models
+        uses: actions/cache@v4
+        with:
+          path: ~/.ollama/models
+          key: ollama-${{ env.LLM_MODEL }}
+      - name: Install and start Ollama
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          (ollama serve > /tmp/ollama.log 2>&1 &)
+          for i in $(seq 1 30); do curl -sf http://localhost:11434/api/tags && break; sleep 1; done
+          ollama pull "$LLM_MODEL"
+      - run: uv sync --locked
+      - run: uv run pytest -m llm -s
