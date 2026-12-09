@@ -1,0 +1,8 @@
+# Positive VAT rates (category S) per country, with validity dates.
+# Source: https://business.gov.nl/regulations/vat-rates-and-exemptions/ (checked 2026-12-08).
+# Zero-rated (Z), exempt (E) and reverse charge (AE) are separate categories, not rates here.
+NL:
+  - {rate: "21", valid_from: 2012-10-01}
+  - {rate: "19", valid_from: 2001-01-01, valid_to: 2012-09-30}
+  - {rate: "9",  valid_from: 2019-01-01}
+  - {rate: "6",  valid_from: 2001-01-01, valid_to: 2018-12-31}

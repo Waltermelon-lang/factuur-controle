@@ -1,0 +1,55 @@
+[project]
+name = "invoice-check"
+version = "0.1.0"
+description = "Checks a draft invoice (amounts, VAT, PO number, typos) before it is sent."
+readme = "README.md"
+requires-python = ">=3.12,<3.15"
+dependencies = [
+    "fastapi>=0.120",
+    "uvicorn[standard]>=0.30",
+    "pydantic>=2.9",
+    "pydantic-settings>=2.6",
+    "pyyaml>=6.0",
+    "pyspellchecker>=0.9",
+    "httpx>=0.27",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "hypothesis>=6.100",
+    "ruff>=0.8",
+    "pyright>=1.1.390",
+    "httpx2>=2.18.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/invoice_check"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["llm: needs a real language model (run on merge to main only)"]
+addopts = "-m 'not llm'"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+allowed-confusables = ["×", "’"]  # intentional: "4 × € 185" and Dutch apostrophes
+
+[tool.pyright]
+include = ["src", "tests", "scripts"]
+pythonVersion = "3.12"
+
+# Mutation testing (ADR-0006): uv run --with mutmut mutmut run, then mutmut results.
+# Fastest on Linux or macOS; on Windows mutmut starts a process per mutant.
+[tool.mutmut]
+source_paths = ["src/"]
+pytest_add_cli_args_test_selection = ["tests/"]
+also_copy = ["tests/", "scripts/"]

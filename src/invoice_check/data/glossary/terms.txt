@@ -1,0 +1,18 @@
+# Domain terms the dictionaries do not know. One per line, case-insensitive.
+# Grows over time from reviewed clerk feedback (roadmap, ADR-0005).
+keurvast
+waterveld
+noordhaven
+korenschoof
+rheinwerk
+anlagenbau
+ndo
+ndt
+legionella
+asbestinventarisatie
+scope
+magnetisch
+penetrant
+sachverständigenprüfung
+wiederkehrende
+prüfbericht

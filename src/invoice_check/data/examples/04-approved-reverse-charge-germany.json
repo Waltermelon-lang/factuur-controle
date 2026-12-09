@@ -1,0 +1,38 @@
+{
+  "invoice_number": "KV-2026-0415",
+  "issue_date": "2026-12-04",
+  "customer_id": "C-2001",
+  "seller": {
+    "name": "Keurvast Testing & Certification B.V.",
+    "vat_id": "NL001234567B01",
+    "country": "NL"
+  },
+  "buyer": {
+    "name": "Rheinwerk Anlagenbau GmbH",
+    "vat_id": "DE123456789",
+    "country": "DE"
+  },
+  "purchase_order_reference": "RW-004711",
+  "lines": [
+    {
+      "description": "Wiederkehrende Druckbehälterprüfung nach DIN EN 13445-5",
+      "quantity": "2",
+      "unit_price": "780.00",
+      "line_total": "1560.00",
+      "vat_category": "AE",
+      "vat_rate": "0"
+    },
+    {
+      "description": "Prüfbericht und Sachverständigenprüfung, inklusive Reisekosten",
+      "quantity": "1",
+      "unit_price": "240.00",
+      "line_total": "240.00",
+      "vat_category": "AE",
+      "vat_rate": "0"
+    }
+  ],
+  "subtotal": "1800.00",
+  "vat_total": "0.00",
+  "total": "1800.00",
+  "vat_exemption_reason": "Btw verlegd / Steuerschuldnerschaft des Leistungsempfängers / Reverse charge"
+}

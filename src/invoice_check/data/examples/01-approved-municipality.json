@@ -1,0 +1,45 @@
+{
+  "invoice_number": "KV-2026-0412",
+  "issue_date": "2026-12-01",
+  "customer_id": "C-1001",
+  "seller": {
+    "name": "Keurvast Testing & Certification B.V.",
+    "vat_id": "NL001234567B01",
+    "country": "NL"
+  },
+  "buyer": {
+    "name": "Gemeente Waterveld",
+    "vat_id": "NL009876543B01",
+    "country": "NL"
+  },
+  "purchase_order_reference": "PO-2026-00042",
+  "lines": [
+    {
+      "description": "Periodieke keuring drukvaten",
+      "quantity": "4",
+      "unit_price": "185.00",
+      "line_total": "740.00",
+      "vat_category": "S",
+      "vat_rate": "21"
+    },
+    {
+      "description": "Legionellabemonstering en analyse volgens NEN-EN-ISO 11731:2017, inclusief rapportage",
+      "quantity": "2",
+      "unit_price": "95.50",
+      "line_total": "191.00",
+      "vat_category": "S",
+      "vat_rate": "21"
+    },
+    {
+      "description": "Voorrijkosten",
+      "quantity": "1",
+      "unit_price": "45.00",
+      "line_total": "45.00",
+      "vat_category": "S",
+      "vat_rate": "21"
+    }
+  ],
+  "subtotal": "976.00",
+  "vat_total": "204.96",
+  "total": "1180.96"
+}

@@ -1,0 +1,38 @@
+{
+  "invoice_number": "KV-2026-0414",
+  "issue_date": "2026-12-03",
+  "customer_id": "C-1002",
+  "seller": {
+    "name": "Keurvast Testing & Certification B.V.",
+    "vat_id": "NL001234567B01",
+    "country": "NL"
+  },
+  "buyer": {
+    "name": "Noordhaven Logistics B.V.",
+    "vat_id": "NL005555555B01",
+    "country": "NL"
+  },
+  "purchase_order_reference": "450012345",
+  "lines": [
+    {
+      "description": "Jaarlijkse kallibratie van 6 temperatuursensoren",
+      "quantity": "6",
+      "unit_price": "17.50",
+      "line_total": "105.00",
+      "vat_category": "S",
+      "vat_rate": "21"
+    },
+    {
+      "description": "Ultrasoononderzoek lasnaden kraanbaan volgens NEN-EN-ISO 17640:2010",
+      "quantity": "1",
+      "unit_price": "890.00",
+      "line_total": "890.00",
+      "vat_category": "S",
+      "vat_rate": "21"
+    }
+  ],
+  "subtotal": "995.00",
+  "vat_total": "208.95",
+  "total": "1203.95",
+  "note": "Werkzaamheiden uitgevoerd op 28-11-2026 door onze inspecteur."
+}

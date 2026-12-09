@@ -1,0 +1,37 @@
+{
+  "invoice_number": "KV-2026-0413",
+  "issue_date": "2026-12-02",
+  "customer_id": "C-1002",
+  "seller": {
+    "name": "Keurvast Testing & Certification B.V.",
+    "vat_id": "NL001234567B01",
+    "country": "NL"
+  },
+  "buyer": {
+    "name": "Noordhaven Logistics B.V.",
+    "vat_id": "NL005555555B01",
+    "country": "NL"
+  },
+  "purchase_order_reference": null,
+  "lines": [
+    {
+      "description": "Kalibratie weegbruggen op locatie Rotterdam",
+      "quantity": "3",
+      "unit_price": "420.00",
+      "line_total": "1260.00",
+      "vat_category": "S",
+      "vat_rate": "21"
+    },
+    {
+      "description": "Inspectie hijskranen conform NEN-EN 12999",
+      "quantity": "2",
+      "unit_price": "310.00",
+      "line_total": "620.00",
+      "vat_category": "S",
+      "vat_rate": "21"
+    }
+  ],
+  "subtotal": "1880.00",
+  "vat_total": "394.80",
+  "total": "2247.80"
+}

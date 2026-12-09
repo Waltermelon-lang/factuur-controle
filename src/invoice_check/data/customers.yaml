@@ -1,0 +1,26 @@
+# Fictional customer master data. In production this comes from the ERP/CRM (ADR-0005).
+- id: C-1001
+  name: Gemeente Waterveld
+  country: NL
+  po_required: true
+  po_pattern: '^PO-2026-\d{5}$'
+  po_example: PO-2026-00042
+
+- id: C-1002
+  name: Noordhaven Logistics B.V.
+  country: NL
+  po_required: true
+  po_pattern: '^4500\d{6}$'   # SAP-style purchase order number
+  po_example: '4500123456'
+
+- id: C-1003
+  name: Bakkerij De Korenschoof
+  country: NL
+  po_required: false
+
+- id: C-2001
+  name: Rheinwerk Anlagenbau GmbH
+  country: DE
+  po_required: true
+  po_pattern: '^RW-\d{6}$'
+  po_example: RW-004711
