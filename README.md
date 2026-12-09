@@ -226,7 +226,8 @@ flowchart LR
   subgraph service["Invoice check service (container)"]
     API["FastAPI<br/>OpenAPI contract"]:::built
     RULES["Rules<br/>amounts, VAT, PO"]:::built
-    SPELL["Spelling<br/>masking, dictionaries, glossary"]:::built
+    MASK["Masking<br/>codes, amounts, names, e-mail, IBAN"]:::built
+    SPELL["Dictionaries<br/>glossary, compounds"]:::built
     JUDGE["Typo judge<br/>+ deterministic guards"]:::built
   end
   subgraph refdata["Reference data"]
@@ -236,7 +237,7 @@ flowchart LR
     TERMS["Termbase + NEN/DIN status<br/>licensed source"]:::needed
   end
   OLLAMA["Ollama<br/>local model"]:::built
-  PII["PII masking<br/>Presidio"]:::needed
+  PII["Presidio<br/>production upgrade for masking"]:::needed
   AOAI["Azure OpenAI<br/>EU Data Zone, no training"]:::needed
   AUDIT[("Audit log<br/>every check, rule-set version,<br/>what was sent, clerk overrides")]:::needed
   OPS["Monitoring + alerts<br/>owner, off switch"]:::needed
@@ -251,7 +252,8 @@ flowchart LR
   PDFLLM -- "whole document, today" --> OLLAMA
   PDFLLM -- "whole document, production" --> AOAI
   API --> RULES
-  API --> SPELL
+  API --> MASK
+  MASK --> SPELL
   SPELL --> JUDGE
   service -.- refdata
   JUDGE -- "today: flagged words,<br/>masked context" --> OLLAMA
@@ -268,7 +270,7 @@ flowchart LR
 | **Input** | JSON API with an OpenAPI contract; demo form | Called by the ERP or a Mendix app before an invoice is sent. Mendix can consume it as a [Consumed REST Service](https://docs.mendix.com/refguide/consumed-rest-service/); importing the contract is still beta there, and FastAPI emits OpenAPI 3.1, so plan a 3.0 export. Both verdicts return HTTP 200, which Mendix maps directly. Later UBL/Peppol and PDF. PDF is read locally; an LLM maps text to fields only for unknown layouts, and a clerk confirms the extracted values before the check ([ADR-0007](docs/adr/0007-input-formats.md)). |
 | **Identity** | None (runs on your laptop) | Gateway with Entra ID (OAuth2 client credentials); secrets in Key Vault. |
 | **Reference data** | YAML: 4 customers, NL VAT rates by date, 16-term glossary; withdrawn ISO standards from ISO Open Data ([ADR-0009](docs/adr/0009-withdrawn-standards-from-iso-open-data.md)) | Customer PO rules synced from ERP/CRM with an owner per rule; German VAT rules; a termbase the billing team maintains; a scheduled rebuild of the standards table, and NEN/DIN status from a licensed source. |
-| **AI** | Local model (Ollama), deterministic guards, 16-word evaluation | Azure OpenAI in the EU Data Zone (no training on data); PII masking before the call; an evaluation set that grows from clerk feedback, with an agreed error margin ([ADR-0004](docs/adr/0004-llm-provider-and-data-minimisation.md)). |
+| **AI** | Masking (own patterns), local model (Ollama), deterministic guards, 16-word evaluation | Azure OpenAI in the EU Data Zone (no training on data); Presidio as the production masking upgrade, English-only out of the box; an evaluation set that grows from clerk feedback, with an agreed error margin ([ADR-0004](docs/adr/0004-llm-provider-and-data-minimisation.md)). |
 | **Audit** | Every response carries `rule_set_version` and `sent_to_model` | Each check stored with its findings and the clerk's override and reason; retention policy ([ADR-0005](docs/adr/0005-storage-audit-and-customer-rules.md)). |
 | **Operations** | Docker image, CI workflows written for Linux, macOS and Windows (not yet run on GitHub), `LLM_ENABLED` switch | Container platform in an EU region (e.g. Azure Container Apps), monitoring of approval and false-alarm rates, a named owner and an off switch per AI step. |
 
